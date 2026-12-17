@@ -1,4 +1,6 @@
 import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from "url";
 import express from 'express'
 import cors from 'cors'
 import db from './utils/db.utils.js'
@@ -8,6 +10,9 @@ import paymentRoutes from './routes/payment.routes.js'
 import dashboardRoutes from './routes/dashboard.routes.js'
 import ApiResponse from './utils/ApiResponse.utils.js'
 import { ApiError } from './utils/ApiError.utils.js'
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express()
 
@@ -28,6 +33,14 @@ app.use('/api/v1/members',checkPin,memberRoutes)
 app.use('/api/v1/payments',checkPin,paymentRoutes)
 app.use('/api/v1/dashboard',checkPin,dashboardRoutes)
 
+app.use(express.static(path.join(__dirname, "dist")));
+
+app.use((req, res, next) => {
+  if (req.method === "GET" && req.path !== "/api" && !req.path.startsWith("/api/")) {
+    return res.sendFile(path.join(__dirname, "dist", "index.html"));
+  }
+  next();
+});
 
 app.use((err,req,res,next)=>{
     if(err instanceof ApiError){
