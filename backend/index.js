@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from 'express'
 import cors from 'cors'
 import db from './utils/db.utils.js'
@@ -44,6 +45,8 @@ app.use((err,req,res,next)=>{
         message: err.message || "Internal Server Error"
     })
 })
+
+await db();
 
 app.listen(PORT,()=>{
     console.log(`Server is running on ${PORT}`)

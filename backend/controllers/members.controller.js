@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Members from '../models/Members.models.js';
 import Payment from '../models/Payments.models.js';
-import asyncHandler from '../utils/Asynchandler.utils.js';
+import asyncHandler from '../utils/AsyncHandler.utils.js';
 import ApiResponse from '../utils/ApiResponse.utils.js';
 import { BadRequestError,NotFoundError } from '../utils/ApiError.utils.js';
 
